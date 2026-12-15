@@ -17,7 +17,7 @@ def read_manifest() -> dict:
     manifest = {'commitid': 'n/a', 'buildid': 'n/a', 'version': 'n/a'}
     try:
         with resources.files("pyqgiswps").joinpath("build.manifest").open() as mf:
-            manifest.update(line.decode().strip().split('=')[:2] for line in mf.readlines())
+            manifest.update(line.strip().split('=')[:2] for line in mf.readlines())
     except Exception as e:
         print(f"Failed to read manifest !: {e}", file=sys.stderr)  # noqa: T201
 
