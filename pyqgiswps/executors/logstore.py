@@ -20,7 +20,7 @@ LOGGER = logging.getLogger('SRVLOG')
 
 
 def utcnow():
-    return datetime.now(timezone.utc).replace(microsecond=0)
+    return datetime.now(timezone.utc).replace(microsecond=0, tzinfo=None)
 
 
 class STATUS(IntEnum):

@@ -10,7 +10,7 @@ import logging
 import mimetypes
 import os
 
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -114,7 +114,7 @@ class StoreShellMixIn(DownloadMixIn, RealmController):
         }, self._ttl)
 
         proxy_url = self.proxy_url()
-        now = datetime.utcnow().timestamp()
+        now = datetime.now(timezone.utc).replace(tzinfo=None).timestamp()
         self.write_json({
             'name': resource,
             'href': f"{proxy_url}dnl/{token}",

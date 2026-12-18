@@ -29,7 +29,8 @@ LOGGER = logging.getLogger('SRVLOG')
 
 
 def utcnow_iso():
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat() + 'Z'
+    return datetime.now(timezone.utc).replace(
+        microsecond=0, tzinfo=None).isoformat() + 'Z'
 
 
 class OWSResponse(WPSResponse):
